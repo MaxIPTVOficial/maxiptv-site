@@ -40,234 +40,245 @@
 <meta name="twitter:title" content="NotTV: assista à sua lista de IPTV em todas as telas da casa">
 <meta name="twitter:description" content="Uma conta para a família toda, na Samsung, Apple TV, iPhone e iPad.">
 <meta name="twitter:image" content="https://nottv.com.br/og.png">
-<meta name="theme-color" content="#FFC531">
+<meta name="theme-color" content="#070A0F">
 <link rel="preload" href="/fontes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Sem suporte, ou com o celular deitado, a página abre na versão simples: os mesmos textos, um abaixo do outro.
+  if (window.CSS && CSS.supports('height', '1svh') && !(innerHeight < 520 && innerWidth > innerHeight)) document.documentElement.className = 'anima';
+</script>
 <style>
   @font-face { font-family: 'Familjen Grotesk'; src: url('/fontes/familjen-grotesk.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-  :root { --amarelo: #FFC531; --tinta: #1A1300; --noite: #070A0F; --texto: #0B0E13; --cinza: #3C4350; --claro: #C4CCDA; --risco: #D9DCE2;
-          --lado: clamp(22px, 6.25vw, 90px); --vao: clamp(64px, 7.7vw, 110px);
-          --sistema: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  :root { --ambar: #FFC531; --tinta: #1A1300; --noite: #070A0F; --texto: #F6F8FC; --claro: #C4CCDA; --risco: #232A35; --dir: #FFC531;
+          --lado: max(22px, 6.25vw, (100vw - 1500px) / 2); --vao: clamp(72px, 9vw, 140px); --sai: cubic-bezier(.23,1,.32,1);
+          --redonda: ui-rounded, 'SF Pro Rounded', -apple-system, 'Segoe UI', Roboto, sans-serif; --sistema: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { background: #fff; color: var(--texto); font-family: 'Familjen Grotesk', var(--sistema); font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; }
+  html { -webkit-text-size-adjust: 100%; background: var(--noite); }
+  body { color: var(--texto); font-family: 'Familjen Grotesk', var(--sistema); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; -webkit-font-smoothing: antialiased; }
   img, svg { display: block; }
   a { color: inherit; }
   a:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
-  .miolo { max-width: 1440px; margin: 0 auto; padding: var(--vao) var(--lado); }
-  h1, h2 { font-weight: 700; text-wrap: balance; }
-  h1 { text-wrap: wrap; font-size: clamp(50px, 7.8vw, 112px); line-height: .96; letter-spacing: -.036em; }
-  h2 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.02; letter-spacing: -.03em; }
-  .grande { font-size: clamp(42px, 5.3vw, 76px); line-height: 1; letter-spacing: -.032em; }
-  .amarelo { background: var(--amarelo); color: var(--tinta); }
-  .noite { background: var(--noite); color: #fff; }
+  h1, h2 { font-weight: 700; line-height: 1; letter-spacing: -.034em; }
+  .miolo { padding: var(--vao) var(--lado); }
+  .p { display: inline-block; }
+  p, dd { text-wrap: pretty; } h3 { text-wrap: balance; }
 
-  /* Marca: as duas metades se encontram uma vez, ao abrir, e param. */
-  .marca { display: flex; align-items: center; gap: 12px; font-family: ui-rounded, 'SF Pro Rounded', var(--sistema); font-size: 26px; font-weight: 800; letter-spacing: 1px; text-decoration: none; }
-  .logo { width: 40px; height: 32px; overflow: visible; }
-  @media (prefers-reduced-motion: no-preference) {
-    .monta .logo-esq { animation: corte-esq .7s cubic-bezier(.23,1,.32,1) .15s backwards; }
-    .monta .logo-dir { animation: corte-dir .7s cubic-bezier(.23,1,.32,1) .15s backwards; }
-  }
-  @keyframes corte-esq { from { transform: translate(-90px, 130px); } }
-  @keyframes corte-dir { from { transform: translate(90px, -130px); } }
-
-  .topo { display: flex; align-items: center; justify-content: space-between; }
-  .topo nav { display: flex; gap: 40px; font-size: 18px; font-weight: 600; }
-  .topo nav a { text-decoration: none; padding: 10px 0; }
-  .topo nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .marca { display: flex; align-items: center; gap: 12px; font-family: var(--redonda); font-size: 25px; font-weight: 800; letter-spacing: 1px; text-decoration: none; }
+  .logo { width: 40px; height: 32px; }
+  #topo { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 30px var(--lado); }
+  #topo > nav { display: flex; gap: 36px; font-size: 17px; font-weight: 600; }
+  #topo nav a { text-decoration: none; padding: 10px 0; }
   .menu { display: none; position: relative; }
   .menu summary { list-style: none; cursor: pointer; width: 48px; height: 48px; display: flex; align-items: center; justify-content: flex-end; }
   .menu summary::-webkit-details-marker { display: none; }
-  .menu nav { position: absolute; z-index: 5; right: 0; top: 52px; flex-direction: column; gap: 0; width: 230px; padding: 10px 22px; border-radius: 18px; background: var(--tinta); color: #fff; }
-  .menu nav a { padding: 13px 0; }
-
-  .abertura { overflow: hidden; }
-  .abertura .miolo { padding-top: clamp(22px, 2.7vw, 38px); padding-bottom: 0; }
-  .promessa { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: clamp(30px, 4.4vw, 64px); }
-  .promessa h1 { flex: 0 1 890px; }
-  .promessa div { flex: 0 1 330px; padding-bottom: 12px; }
-  .promessa p { line-height: 1.45; margin-bottom: 24px; }
-  .botao { display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; border-radius: 14px; background: var(--tinta); color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; transition: transform .16s cubic-bezier(.23,1,.32,1); }
+  .menu nav { position: absolute; right: 0; top: 52px; display: flex; flex-direction: column; width: 230px; padding: 10px 22px; border-radius: 18px; background: #151B25; color: #fff; box-shadow: 0 0 0 1px #2A313C, 0 24px 50px -12px #000; font-size: 18px; font-weight: 600; }
+  #topo .menu nav a { padding: 13px 0; }
+  .botao { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 34px; border-radius: 14px; background: #FFB020; color: var(--tinta); font-size: 20px; font-weight: 700; text-decoration: none; transition: transform .16s var(--sai); }
   .botao:active { transform: scale(.97); }
 
-  /* O app desenhado em HTML. Medidas do desenho de 1920 px: --u é 1 px dele. */
-  .aparelhos { position: relative; height: clamp(440px, 39vw, 560px); margin-top: clamp(40px, 5.2vw, 76px); font-family: var(--sistema); }
-  .tv { width: 88.4%; padding: clamp(8px, 1.25vw, 18px); border-radius: clamp(14px, 1.4vw, 20px); background: #15181D; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55); }
-  .ap { --u: calc(100cqw / 1920); position: relative; z-index: 0; overflow: hidden; height: calc(1080 * var(--u)); background: var(--noite); color: #F6F8FC; }
-  .tv-vidro { container-type: inline-size; border-radius: 8px; overflow: hidden; }
-  .ap-fundo { position: absolute; top: 0; left: 0; width: 100%; height: 86%; object-fit: cover; }
-  .ap::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(0deg, var(--noite) 22%, rgba(7,10,15,0) 62%), linear-gradient(90deg, rgba(7,10,15,.7) 0, rgba(7,10,15,0) 60%), linear-gradient(180deg, rgba(7,10,15,.8), rgba(7,10,15,0) 26%); }
-  .ap > div { position: absolute; z-index: 1; left: calc(75 * var(--u)); }
-  .ap-topo { top: calc(44 * var(--u)); display: flex; align-items: center; gap: calc(44 * var(--u)); font-size: calc(27 * var(--u)); font-weight: 600; }
-  .ap-topo .marca { font-size: calc(33 * var(--u)); gap: calc(15 * var(--u)); letter-spacing: calc(1 * var(--u)); }
-  .ap-topo .logo { width: calc(51 * var(--u)); height: calc(40 * var(--u)); }
-  .ap-topo em { font-style: normal; padding: calc(10 * var(--u)) calc(24 * var(--u)); border-radius: 99px; background: #FFB020; color: var(--tinta); font-weight: 700; }
-  .ap .ap-destaque { left: calc(150 * var(--u)); top: calc(240 * var(--u)); font-size: calc(27 * var(--u)); }
-  .ap-destaque b { display: block; font-family: ui-rounded, 'SF Pro Rounded', var(--sistema); font-size: calc(76 * var(--u)); font-weight: 800; line-height: 1.02; margin-bottom: calc(14 * var(--u)); }
-  .ap-botao { display: flex; align-items: center; justify-content: center; gap: .5em; border-radius: 99px; background: #FFB020; color: var(--tinta); font-weight: 700; }
-  .ap-destaque .ap-botao { width: calc(330 * var(--u)); height: calc(76 * var(--u)); margin-top: calc(24 * var(--u)); font-size: calc(29 * var(--u)); }
+  /* Versão simples: sem palco, sem movimento. */
+  html:not(.anima) .mock, html:not(.anima) #clarao { display: none; }
+  html:not(.anima) .ato { padding: 40px var(--lado); }
+  html:not(.anima) .ato h1 { font-size: clamp(44px, 7vw, 100px); }
+  html:not(.anima) .ato h2 { font-size: clamp(36px, 5vw, 70px); }
+  html:not(.anima) .ato p { max-width: 620px; margin: 20px 0 26px; color: var(--claro); }
+  html:not(.anima) #palco { background: linear-gradient(rgba(7,10,15,.45), var(--noite) 760px), url('/arte/ilha.svg') 70% 0 / max(100%, 1360px) auto no-repeat; }
+
+  /* Palco: fica parado na tela enquanto a rolagem conta a história. O movimento.js só mexe em transform, opacity e recorte. */
+  .anima .historia { position: relative; height: 800vh; }
+  .anima .palco { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+  .anima #topo { position: absolute; left: 0; right: 0; top: 0; padding-left: var(--margem, var(--lado)); padding-right: var(--margem, var(--lado)); }
+  .mock, #filme, .troca, #sombra { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+  .mock { font-family: var(--sistema); }
+  .anima:not(.pronto) .mock { visibility: hidden; } /* até o movimento.js pôr cada peça no lugar */
+  .moldura, #pausada, #tela, #ficha, #canais, .cena, #clarao { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+  .moldura { background: #0A0E14; box-shadow: 0 0 0 1px #343C49, 0 50px 110px -30px #000; }
+  .moldura::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: inherit; border: var(--aro, 9px) solid #171B21; }
+  #filme { overflow: hidden; } /* sem cor de fundo: o Safari pinta a barra dele com ela, mesmo recortada */
+  .cena img, .cena .brilho { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .cena .luz-e { transform-origin: 70% 26.7%; will-change: transform; }
+  .cena .luz-d { transform-origin: 70% 26.7%; will-change: transform; }
+  .cena .barco, .cena .foguete, .cena .comboio { will-change: transform; }
+  .cena .comboio { left: -6.25%; width: 112.5%; }
+  .cena .brilho { left: 60%; top: 8.9%; width: 20%; height: 35.6%; background: radial-gradient(closest-side, rgba(255,243,207,.95), rgba(255,216,115,.5) 40%, rgba(255,197,49,0)); will-change: transform, opacity; }
+  #sombra { background: linear-gradient(90deg, rgba(7,10,15,.62), rgba(7,10,15,0) 62%), linear-gradient(0deg, rgba(7,10,15,.6), rgba(7,10,15,0) 45%); }
+  #pausada { overflow: hidden; background: #05070A; }
+  #pausada img { width: 100%; height: 100%; object-fit: cover; opacity: .34; filter: grayscale(1); }
+  #pausada span { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; font-size: var(--letra, 22px); font-weight: 600; color: #DCE3EC; }
+
+  /* A tela do app, medida em 1920 px: --u é 1 px dela. */
+  #tela { overflow: hidden; background: linear-gradient(0deg, #070A0F 24%, rgba(7,10,15,0) 62%), linear-gradient(90deg, rgba(7,10,15,.72), rgba(7,10,15,0) 60%); }
+  .menu-app { position: absolute; left: calc(75 * var(--u)); top: calc(46 * var(--u)); display: flex; align-items: center; gap: calc(44 * var(--u)); font-size: calc(27 * var(--u)); font-weight: 600; }
+  .menu-app .marca { font-size: calc(33 * var(--u)); gap: calc(14 * var(--u)); } .menu-app .logo { width: calc(51 * var(--u)); height: calc(40 * var(--u)); }
+  .menu-app em { font-style: normal; padding: calc(10 * var(--u)) calc(24 * var(--u)); border-radius: 99px; background: #FFB020; color: var(--tinta); }
+  .destaque { position: absolute; left: calc(75 * var(--u)); top: calc(250 * var(--u)); font-size: calc(27 * var(--u)); line-height: 1.2; }
+  .destaque b { display: block; font-family: var(--redonda); font-size: calc(80 * var(--u)); font-weight: 800; line-height: 1.08; }
+  .destaque div { display: flex; align-items: center; justify-content: center; gap: .5em; width: calc(330 * var(--u)); height: calc(76 * var(--u)); margin-top: calc(24 * var(--u)); border-radius: 99px; background: #FFB020; color: var(--tinta); font-weight: 700; }
   .play { width: 1em; height: 1em; }
-  .ap .ap-estante { top: calc(670 * var(--u)); font-size: calc(22 * var(--u)); }
-  .ap-estante h3 { font-size: calc(33 * var(--u)); margin-bottom: calc(20 * var(--u)); }
-  .ap-fila { display: flex; gap: calc(30 * var(--u)); }
-  .ap-cartao { flex: none; width: calc(530 * var(--u)); color: #B4BECE; }
-  .ap-cartao b { display: block; margin-top: calc(15 * var(--u)); font-size: calc(25 * var(--u)); color: #F6F8FC; }
-  .ap-capa { position: relative; height: calc(298 * var(--u)); border-radius: calc(24 * var(--u)); overflow: hidden; }
-  .ap-capa img { width: 100%; height: 100%; object-fit: cover; }
-  .ap-capa::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: calc(9 * var(--u)); background: rgba(255,255,255,.35); }
-  .ap-capa i { position: absolute; z-index: 1; bottom: 0; left: 0; height: calc(9 * var(--u)); background: #FFB020; }
-  .ap-foco .ap-capa { box-shadow: 0 0 0 calc(5 * var(--u)) var(--noite), 0 0 0 calc(10 * var(--u)) #FFB020; }
-  .celular { position: absolute; z-index: 1; right: 0; top: 130px; width: 280px; padding: 9px; border-radius: 44px; background: #15181D; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); color: #fff; }
-  .celular > div { height: 540px; border-radius: 36px; overflow: hidden; background: var(--noite); }
-  .celular img { width: 100%; height: 250px; object-fit: cover; object-position: 78% 50%; }
-  .celular p { padding: 16px; font-size: 14px; line-height: 1.45; color: #B4BECE; }
-  .celular p b { display: block; font-family: ui-rounded, 'SF Pro Rounded', var(--sistema); font-size: 25px; font-weight: 800; color: #fff; }
-  .celular .ap-botao { height: 44px; margin-top: 14px; border-radius: 12px; font-size: 16px; }
+  .estante { position: absolute; left: calc(75 * var(--u)); top: calc(660 * var(--u)); line-height: 1.25; }
+  .estante h3 { font-size: calc(33 * var(--u)); margin-bottom: calc(20 * var(--u)); }
+  .estante > div { display: flex; gap: calc(30 * var(--u)); }
+  .cartao { position: relative; flex: none; width: calc(500 * var(--u)); font-size: calc(22 * var(--u)); color: #B4BECE; }
+  .cartao b { display: block; margin-top: calc(14 * var(--u)); font-size: calc(25 * var(--u)); color: #F6F8FC; }
+  .cru { position: absolute; left: 0; top: 0; width: 100%; height: calc(281 * var(--u)); display: flex; align-items: center; justify-content: center; border: 1px solid #2A313C; border-radius: calc(22 * var(--u)); background: #0D1218; color: #8C98AA; font: 500 calc(26 * var(--u)) ui-monospace, Menlo, Consolas, monospace; }
+  .capa { position: relative; height: calc(281 * var(--u)); border-radius: calc(22 * var(--u)); overflow: hidden; }
+  .capa img { width: 100%; height: 100%; object-fit: cover; }
+  .capa i { position: absolute; left: 0; bottom: 0; height: calc(9 * var(--u)); background: #FFB020; }
 
-  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: 50px; list-style: none; color: var(--cinza); }
-  .passos h3 { margin-bottom: 10px; font-size: clamp(25px, 2.1vw, 30px); line-height: 1.2; letter-spacing: -.01em; color: var(--texto); }
+  #ficha { color: #B4BECE; font-size: 1em; line-height: 1.4; }
+  #ficha b { display: block; margin-bottom: 4px; font-family: var(--redonda); font-size: 1.65em; font-weight: 800; line-height: 1.1; color: #fff; }
+  .barra { height: 4px; margin: 14px 0 16px; border-radius: 4px; background: rgba(255,255,255,.28); overflow: hidden; }
+  .barra i { display: block; width: 100%; height: 100%; background: #FFB020; transform-origin: 0 0; transform: scaleX(.64); }
+  .mini { display: flex; gap: 10px; margin-top: 16px; } .mini img { flex: 1; min-width: 0; height: auto; border-radius: 9px; }
+  #relogio { font-variant-numeric: tabular-nums; }
 
-  .saturno { position: relative; margin-bottom: -1px; min-height: clamp(620px, 61vw, 880px); display: flex; align-items: flex-end; overflow: hidden; }
-  .saturno > img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
-  .saturno::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(0deg, var(--noite), rgba(7,10,15,0) 62%); }
-  .saturno .miolo { position: relative; z-index: 1; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-bottom: clamp(30px, 5.5vw, 80px); }
-  .saturno h2 { flex: 0 1 760px; }
-  .saturno p { flex: 0 1 390px; color: #E4E9F1; }
+  .linha { position: absolute; left: 0; width: 100%; display: flex; align-items: center; line-height: 1.3; }
+  .linha img { flex: none; border-radius: 10px; object-fit: cover; }
+  .linha b { display: block; transition: color .2s; } .linha span { color: #B4BECE; } .linha.foco b { color: var(--ambar); }
+  #anel { position: absolute; left: 0; top: 0; width: 100%; border-radius: 18px; background: #2A2110; box-shadow: 0 0 0 3px #FFB020; transition: transform .28s var(--sai); }
+  #clarao { width: 400px; height: 400px; margin: -200px 0 0 -200px; transform-origin: 50% 50%; border-radius: 50%; visibility: hidden; background: radial-gradient(closest-side, #FFF0C2, #FFC531 45%, #FFC531 82%, rgba(255,197,49,0)); }
 
-  .dupla { display: flex; align-items: center; gap: clamp(36px, 5.5vw, 80px); }
-  .dupla > div { flex: 1; }
-  .dupla p { max-width: 560px; margin-top: 22px; }
-  .canais { flex: 0 1 470px; padding: 16px; border-radius: 26px; background: #0F141C; font-family: var(--sistema); list-style: none; }
-  .canais li { display: flex; align-items: center; gap: 20px; padding: 15px 20px; border-radius: 16px; }
-  .canais li[data-atual] { background: #2A2110; }
-  .canais li[data-atual] b { color: var(--amarelo); }
-  .canais img { flex: none; width: 128px; height: 72px; border-radius: 10px; object-fit: cover; }
-  .canais b { display: block; font-size: 23px; line-height: 1.25; }
-  .canais span { display: block; font-size: 18px; line-height: 1.3; color: #B4BECE; }
-  .dupla > .qr { flex: none; padding: 54px 90px; border-radius: 36px; background: var(--amarelo); }
-  .qr svg { width: 300px; height: 300px; padding: 21px; border-radius: 21px; background: #fff; }
+  .anima .ato { position: absolute; left: 0; top: 0; }
+  .anima .ato h1, .anima .ato h2, .anima .ato p, .anima .ato .botao { position: absolute; left: 0; top: 0; }
+  .anima .ato p { line-height: 1.42; color: #DCE3EC; }
+  .anima .frase .p { overflow: hidden; padding: .12em .06em .2em; margin: -.12em -.06em -.2em; vertical-align: top; }
+  .anima .frase .p > span { display: inline-block; transform: translateY(125%); will-change: transform; }
+  .anima .ato p, .anima .ato .botao { opacity: 0; }
+  .anima #a0 .p > span { background: linear-gradient(100deg, #F6F8FC 40%, #FFD873 50%, #F6F8FC 60%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  .planos { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; margin: 44px 0 36px; }
-  .planos > div { padding: clamp(28px, 3vw, 44px); border-radius: 28px; background: #fff; font-size: 20px; }
-  .planos > div + div { background: var(--tinta); color: #fff; }
+  @media (max-width: 1000px) { .anima .ato .frase { text-wrap: balance; } }
+
+  /* Depois da história */
+  .anima .ver.frase .p > span { transition: transform .7s var(--sai); }
+  .anima .ver:not(.frase) { opacity: 0; transform: translateY(26px); transition: opacity .6s var(--sai), transform .6s var(--sai); }
+  .anima .visto:not(.frase) { opacity: 1; transform: none; }
+  .anima .visto.frase .p > span { transform: none; }
+  #planos h2, #como h2, #duvidas h2 { font-size: clamp(42px, 6vw, 88px); }
+  #planos h2, #como h2 { text-wrap: balance; }
+  #planos { background: var(--ambar); color: var(--tinta); }
+  .anima #planos { position: relative; z-index: 1; margin-top: -60vh; } /* sobe enquanto a luz do farol toma a tela: não sobra tela vazia */
+  #planos .miolo > p { max-width: 760px; margin-top: 22px; }
+  .planos { display: grid; grid-template-columns: 1fr 1.28fr; gap: 28px; margin: 44px 0 36px; }
+  .planos > div { padding: clamp(26px, 3vw, 44px); border-radius: 26px; background: #fff; font-size: 20px; }
+  .planos > div + div { background: var(--tinta); color: #fff; transition-delay: .12s; }
   .planos h3 { font-size: 24px; }
   .preco { margin: 10px 0 6px; font-size: clamp(48px, 5vw, 72px); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
   .preco small { font-size: 24px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
-  #planos h2 + p { max-width: 760px; margin-top: 20px; }
 
+  #como { overflow: hidden; }
+  #como, #duvidas, footer { position: relative; z-index: 1; background: var(--noite); } /* por cima do palco, que em tela alta vai além dos planos */
+  .comeco { display: flex; align-items: center; justify-content: space-between; gap: 60px; margin-top: clamp(40px, 5vw, 70px); }
+  .comeco ol { flex: 0 1 620px; list-style: none; counter-reset: passo; }
+  .comeco li { position: relative; padding: 0 0 38px 74px; counter-increment: passo; }
+  .comeco li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; background: var(--ambar); color: var(--tinta); font-size: 24px; font-weight: 700; line-height: 46px; text-align: center; }
+  .comeco li:nth-child(2) { transition-delay: .1s; } .comeco li:nth-child(3) { transition-delay: .2s; }
+  .comeco h3 { font-size: clamp(25px, 2.1vw, 30px); line-height: 1.25; padding-top: 4px; }
+  .comeco p { color: var(--claro); }
+  .camera { flex: 0 1 440px; }
+  .camera h3 { margin-top: 34px; }
+  .mira { position: relative; width: 300px; height: 300px; margin: 22px; padding: 22px; border-radius: 26px; background: #fff; }
+  .mira i { position: absolute; width: 58px; height: 58px; border: 5px solid var(--ambar); transition: transform .8s var(--sai) .25s; }
+  .mira i:nth-child(1) { left: -22px; top: -22px; border-width: 5px 0 0 5px; border-radius: 26px 0 0 0; } .mira i:nth-child(2) { right: -22px; top: -22px; border-width: 5px 5px 0 0; border-radius: 0 26px 0 0; }
+  .mira i:nth-child(3) { left: -22px; bottom: -22px; border-width: 0 0 5px 5px; border-radius: 0 0 0 26px; } .mira i:nth-child(4) { right: -22px; bottom: -22px; border-width: 0 5px 5px 0; border-radius: 0 0 26px 0; }
+  .anima .camera:not(.visto) i:nth-child(1) { transform: translate(-46px,-46px); } .anima .camera:not(.visto) i:nth-child(2) { transform: translate(46px,-46px); }
+  .anima .camera:not(.visto) i:nth-child(3) { transform: translate(-46px,46px); } .anima .camera:not(.visto) i:nth-child(4) { transform: translate(46px,46px); }
+
+  #duvidas .miolo { padding-top: 0; }
   dl { margin-top: 34px; }
   dl > div { display: grid; grid-template-columns: 440px 1fr; gap: 60px; padding: 26px 0; border-top: 1px solid var(--risco); }
   dt { font-size: 25px; font-weight: 700; line-height: 1.3; }
-  dd { font-size: 21px; color: var(--cinza); }
-  footer { border-top: 1px solid var(--risco); color: #4A5160; font-size: 17px; line-height: 1.6; }
+  dd { color: var(--claro); }
+  footer { border-top: 1px solid var(--risco); color: #A9B3C3; font-size: 17px; line-height: 1.6; }
   footer .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; padding-top: 40px; padding-bottom: 44px; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
-  footer nav a { padding: 4px 0; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0 26px; } footer nav a { padding: 4px 0; }
   footer p:last-child { width: 100%; }
 
-  @media (max-width: 1000px) {
-    dl > div { grid-template-columns: 1fr; gap: 8px; }
-    .celular { display: none; }
-    .tv { width: 100%; }
-    .aparelhos { height: auto; padding-bottom: var(--vao); }
-    .dupla { flex-direction: column; align-items: stretch; }
-    .dupla > div { flex: none; }
-    .canais { order: 2; flex: none; }
-    .dupla > .qr { display: flex; justify-content: center; padding: 40px; }
-  }
+  @media (max-width: 1000px) { .preco { font-size: clamp(40px, 5.6vw, 56px); } .preco small { font-size: 20px; } .comeco { flex-direction: column; align-items: flex-start; gap: 20px; } dl > div { grid-template-columns: 1fr; gap: 8px; } .comeco ol, .camera { flex: none; } }
   @media (max-width: 760px) {
-    .topo > nav { display: none; }
-    .menu { display: block; }
-    .marca { font-size: 22px; } .topo .logo { width: 33px; height: 26px; }
-    .promessa, .saturno .miolo { flex-direction: column; align-items: flex-start; gap: 18px; }
-    .promessa h1, .promessa div, .saturno h2, .saturno p { flex: none; }
-    .promessa div { padding-bottom: 0; }
-    .passos, .planos { grid-template-columns: 1fr; gap: 34px; }
-    .planos { gap: 18px; }
-    .saturno { min-height: 660px; } .saturno > img { height: 470px; }
-    .saturno::after { background: linear-gradient(0deg, var(--noite) 190px, rgba(7,10,15,0) 400px); }
-    .tv { box-shadow: 0 24px 40px -24px rgba(0,0,0,.5); }
-    .canais { padding: 10px; } .canais li { gap: 14px; padding: 12px; }
-    .canais img { width: 84px; height: 48px; } .canais b { font-size: 19px; } .canais span { font-size: 14px; }
-    .qr svg { width: 230px; height: 230px; padding: 16px; }
-    dt { font-size: 22px; } dd { font-size: 18px; }
+    #topo { padding-top: 22px; padding-bottom: 22px; } #topo > nav { display: none; } .menu { display: block; }
+    .marca { font-size: 22px; } #topo .logo { width: 33px; height: 26px; }
+    .planos { grid-template-columns: 1fr; gap: 18px; } dt { font-size: 22px; }
+    .mira { width: 240px; height: 240px; padding: 18px; }
+    .anima .historia { height: 720vh; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .botao { transition: none; } }
+  /* "Reduzir movimento": a história troca de cena sem deslizar (ver movimento.js) e o resto já aparece no lugar. */
+  @media (prefers-reduced-motion: reduce) {
+    .botao, #anel, .mira i { transition: none; }
+    .anima .ver, .anima .ver:not(.frase), .anima .ver.frase .p > span { opacity: 1; transform: none; transition: none; }
+    .anima .palco { transition: opacity .18s; }
+  }
 </style>
 </head>
 <body>
-<!-- Desenho 8B, 29/12/2026. A arte (arte/*.svg) é nossa e os filmes são inventados: nada de cartaz de estúdio aqui.
-     Os geradores estão em MaxIPTVApple/propostas-dezembro (arte.py). -->
+<!-- Site 2.0, desenho 16A "O filme segue você", escolhido pelo Edu em 29/12/2026.
+     A arte (arte/*.svg) é nossa e os filmes são inventados: nada de cartaz de estúdio aqui.
+     A história anda com a rolagem em movimento.js; o que vem depois dela é página comum. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="corteE"><path d="M0 0H693L255 1024H0z"/></clipPath><clipPath id="corteD"><path d="M769 0H1024V1024H331z"/></clipPath></defs></svg>
 
-<header class="amarelo abertura">
-  <div class="miolo">
-    <div class="topo">
-      <a class="marca monta" href="/" aria-label="NotTV, início"><svg class="logo " viewBox="172 244 680 536" aria-hidden="true"><g class="logo-esq"><rect x="172" y="300" width="680" height="480" rx="104" fill="#fff" clip-path="url(#corteE)"/></g><g class="logo-dir"><rect x="172" y="244" width="680" height="480" rx="104" fill="#1A1300" clip-path="url(#corteD)"/></g></svg>NOTTV</a>
-      <nav aria-label="Principal"><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="mailto:suporte@nottv.com.br">Suporte</a></nav>
-      <details class="menu"><summary aria-label="Menu"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M3 7h22M3 14h22M3 21h22"/></svg></summary><nav aria-label="Menu"><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="mailto:suporte@nottv.com.br">Suporte</a></nav></details>
-    </div>
-    <div class="promessa">
-      <h1>Assista à sua lista em todas as telas da casa</h1>
-      <div>
-        <p>Você traz a lista do seu provedor. O NotTV põe as capas, as sinopses e guarda onde você parou.</p>
-        <a class="botao" href="#planos">Ver planos</a>
-      </div>
-    </div>
-    <div class="aparelhos" role="img" aria-label="O NotTV aberto numa TV e num iPhone, com o mesmo filme em Continuar assistindo">
-      <div class="tv"><div class="tv-vidro"><div class="ap">
-        <img class="ap-fundo" src="arte/ilha.svg" alt="" width="1600" height="900">
-        <div class="ap-topo"><span class="marca"><svg class="logo " viewBox="172 244 680 536" aria-hidden="true"><g class="logo-esq"><rect x="172" y="300" width="680" height="480" rx="104" fill="#fff" clip-path="url(#corteE)"/></g><g class="logo-dir"><rect x="172" y="244" width="680" height="480" rx="104" fill="#FFC531" clip-path="url(#corteD)"/></g></svg><span>NOT<span style="color:#FFC531">TV</span></span></span><em>Início</em><span>Canais</span><span>Filmes</span><span>Séries</span></div>
-        <div class="ap-destaque"><b>Luz da Ilha</b>2026, aventura, 1h42<div class="ap-botao"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.600z" fill="currentColor"/></svg>Continuar</div></div>
-        <div class="ap-estante"><h3>Continuar assistindo</h3><div class="ap-fila"><div class="ap-cartao ap-foco"><div class="ap-capa"><img src="arte/ilha.svg" alt="" width="1600" height="900"><i style="width:64%"></i></div><b>Luz da Ilha</b><span>faltam 37 min</span></div><div class="ap-cartao"><div class="ap-capa"><img src="arte/saturno.svg" alt="" width="1600" height="900"><i style="width:38%"></i></div><b>Rota de Saturno</b><span>faltam 1h10</span></div><div class="ap-cartao"><div class="ap-capa"><img src="arte/trem.svg" alt="" width="1600" height="900"><i style="width:12%"></i></div><b>Trem Noturno</b><span>faltam 1h25</span></div><div class="ap-cartao"><div class="ap-capa"><img src="arte/serra.svg" alt="" width="1600" height="900"><i style="width:45%"></i></div><b>Serra Acima</b><span>faltam 52 min</span></div></div></div>
-      </div></div></div>
-      <div class="celular"><div><img src="arte/ilha.svg" alt="" width="1600" height="900"><p><b>Luz da Ilha</b>2026, aventura, 1h42<span class="ap-botao"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.600z" fill="currentColor"/></svg>Continuar</span></p></div></div>
-    </div>
-  </div>
-</header>
-
 <main>
-<section id="como"><div class="miolo">
-  <h2>Três passos até o filme</h2>
-  <ol class="passos">
-    <li><h3>1. Crie sua conta</h3><p>No celular ou na TV. Uma conta serve para a casa toda.</p></li>
-    <li><h3>2. Conecte a sua lista</h3><p>Cole o link com usuário e senha que o seu provedor enviou. O formato é o Xtream.</p></li>
-    <li><h3>3. Aperte o play</h3><p>As capas, os títulos e as sinopses aparecem sozinhos.</p></li>
-  </ol>
-</div></section>
+<section class="historia" id="historia">
+  <div class="palco" id="palco">
+    <header id="topo">
+      <a class="marca" href="/" aria-label="NotTV, início"><svg class="logo" viewBox="172 244 680 536" aria-hidden="true"><rect x="172" y="300" width="680" height="480" rx="104" fill="#fff" clip-path="url(#corteE)"/><rect x="172" y="244" width="680" height="480" rx="104" fill="var(--dir)" clip-path="url(#corteD)"/></svg>NOTTV</a>
+      <nav aria-label="Principal"><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="mailto:suporte@nottv.com.br">Suporte</a></nav>
+      <details class="menu"><summary aria-label="Menu"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h22M3 14h22M3 21h22"/></svg></summary><nav aria-label="Menu"><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="mailto:suporte@nottv.com.br">Suporte</a></nav></details>
+    </header>
 
-<section class="noite saturno">
-  <img src="arte/saturno.svg" alt="" width="1600" height="900" loading="lazy">
-  <div class="miolo"><h2 class="grande">O filme começa de onde você parou</h2>
-  <p>Pausou na TV da sala? Abra no iPhone e continue no mesmo minuto, cada pessoa no seu perfil.</p></div>
+    <div class="mock" aria-hidden="true">
+      <div id="tv" class="moldura"></div>
+      <div id="pausada"><img src="arte/ilha.svg" alt="" width="1600" height="900"><span>Pausado na TV da sala</span></div>
+      <div id="fone" class="moldura"></div>
+      <div id="filme">
+        <div class="cena" id="ilha"><img src="arte/ilha-fundo.svg" alt="" width="1600" height="900"><img src="arte/ilha-luz-e.svg" alt="" width="1600" height="900" class="luz-e"><img src="arte/ilha-luz-d.svg" alt="" width="1600" height="900" class="luz-d"><img src="arte/ilha-farol.svg" alt="" width="1600" height="900"><i class="brilho"></i><img src="arte/ilha-barco.svg" alt="" width="1600" height="900" class="barco"></div>
+        <div class="troca" id="t1"><div class="cena"><img src="arte/saturno-fundo.svg" alt="" width="1600" height="900"><img src="arte/saturno-foguete.svg" alt="" width="1600" height="900" class="foguete"></div></div>
+        <div class="troca" id="t2"><div class="cena"><img src="arte/trem-fundo.svg" alt="" width="1600" height="900"><img src="arte/trem-comboio.svg" alt="" width="1600" height="900" class="comboio"></div></div>
+        <div id="sombra"></div>
+      </div>
+      <div id="tela">
+        <div class="menu-app"><span class="marca"><svg class="logo" viewBox="172 244 680 536" aria-hidden="true"><rect x="172" y="300" width="680" height="480" rx="104" fill="#fff" clip-path="url(#corteE)"/><rect x="172" y="244" width="680" height="480" rx="104" fill="#FFC531" clip-path="url(#corteD)"/></svg>NOTTV</span><em>Início</em><span>Canais</span><span>Filmes</span><span>Séries</span></div>
+        <div class="destaque"><b>Luz da Ilha</b>2026, aventura, 1h42<div><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6z" fill="currentColor"/></svg>Continuar</div></div>
+        <div class="estante"><h3>Continuar assistindo</h3><div><div class="cartao"><div class="cru">luz.ilha.2026.1080p</div><div class="capa"><img src="arte/ilha.svg" alt="" width="1600" height="900"><i style="width:64%"></i></div><b>Luz da Ilha</b><span>faltam 37 min</span></div><div class="cartao"><div class="cru">ROTA-SATURNO_4K_dub</div><div class="capa"><img src="arte/saturno.svg" alt="" width="1600" height="900"><i style="width:38%"></i></div><b>Rota de Saturno</b><span>faltam 1h10</span></div><div class="cartao"><div class="cru">trem noturno [leg]</div><div class="capa"><img src="arte/trem.svg" alt="" width="1600" height="900"><i style="width:12%"></i></div><b>Trem Noturno</b><span>faltam 1h25</span></div><div class="cartao"><div class="cru">Serra.Acima.HD</div><div class="capa"><img src="arte/serra.svg" alt="" width="1600" height="900"><i style="width:45%"></i></div><b>Serra Acima</b><span>faltam 52 min</span></div></div></div>
+      </div>
+      <div id="ficha"><b>Luz da Ilha</b><span id="relogio">1:05:12 de 1:42:00</span><div class="barra"><i id="ponto"></i></div><p>O faroleiro da ilha recebe um sinal que ninguém mais viu.</p><div class="mini"><img src="arte/saturno.svg" alt="" width="1600" height="900"><img src="arte/trem.svg" alt="" width="1600" height="900"></div></div>
+      <div id="canais"><i id="anel"></i><div class="linha"><img src="arte/saturno.svg" alt="" width="1600" height="900"><div><b>Canal Espaço</b><span>No ar agora: Rota de Saturno</span></div></div><div class="linha"><img src="arte/trem.svg" alt="" width="1600" height="900"><div><b>Canal Viagem</b><span>No ar agora: Trem Noturno</span></div></div><div class="linha"><img src="arte/ilha.svg" alt="" width="1600" height="900"><div><b>Canal Farol</b><span>No ar agora: Luz da Ilha</span></div></div></div>
+    </div>
+
+    <div class="ato" id="a0"><h1 class="frase"><span class="p"><span>Assista</span></span> <span class="p"><span>à</span></span> <span class="p"><span>sua</span></span> <span class="p"><span>lista</span></span> <span class="p"><span>em</span></span> <span class="p"><span>todas</span></span> <span class="p"><span>as</span></span> <span class="p"><span>telas</span></span> <span class="p"><span>da</span></span> <span class="p"><span>casa</span></span></h1>
+      <p>Você traz a lista do seu provedor. O NotTV põe as capas, as sinopses e guarda onde você parou.</p>
+      <a class="botao" href="#planos">Ver planos</a></div>
+    <div class="ato" id="a1"><h2 class="frase"><span class="p"><span>Da</span></span> <span class="p"><span>sua</span></span> <span class="p"><span>lista</span></span> <span class="p"><span>para</span></span> <span class="p"><span>a</span></span> <span class="p"><span>sua</span></span> <span class="p"><span>estante</span></span></h2><p>As capas, os títulos e as sinopses aparecem sozinhos.</p></div>
+    <div class="ato" id="a2"><h2 class="frase"><span class="p"><span>O</span></span> <span class="p"><span>filme</span></span> <span class="p"><span>começa</span></span> <span class="p"><span>de</span></span> <span class="p"><span>onde</span></span> <span class="p"><span>você</span></span> <span class="p"><span>parou</span></span></h2><p>Pausou na TV da sala? Abra no iPhone e continue no mesmo minuto, cada pessoa no seu perfil.</p></div>
+    <div class="ato" id="a3"><h2 class="frase"><span class="p"><span>Veja</span></span> <span class="p"><span>o</span></span> <span class="p"><span>que</span></span> <span class="p"><span>está</span></span> <span class="p"><span>passando</span></span> <span class="p"><span>antes</span></span> <span class="p"><span>de</span></span> <span class="p"><span>trocar</span></span> <span class="p"><span>de</span></span> <span class="p"><span>canal</span></span></h2><p>A programação aparece ao lado do canal, quando o seu provedor envia essa informação.</p></div>
+    <div id="clarao" aria-hidden="true"></div>
+  </div>
 </section>
-
-<section class="noite"><div class="miolo dupla">
-  <ul class="canais"><li data-atual><img src="arte/serra.svg" alt="" width="1600" height="900" loading="lazy"><div><b>Canal Aventura</b><span>No ar agora: Serra Acima</span></div></li><li><img src="arte/saturno.svg" alt="" width="1600" height="900" loading="lazy"><div><b>Canal Espaço</b><span>No ar agora: Rota de Saturno</span></div></li><li><img src="arte/trem.svg" alt="" width="1600" height="900" loading="lazy"><div><b>Canal Viagem</b><span>No ar agora: Trem Noturno</span></div></li></ul>
-  <div><h2>Veja o que está passando antes de trocar de canal</h2>
-  <p style="color:var(--claro)">A programação aparece ao lado do canal, quando o seu provedor envia essa informação.</p></div>
-</div></section>
-
-<section><div class="miolo dupla">
-  <div><h2>Entre na TV com a câmera do celular</h2>
-  <p style="color:var(--cinza)">Sem digitar e-mail e senha com o controle remoto.</p></div>
-  <div class="qr"><svg viewBox="0 0 27 27" role="img" aria-label="Exemplo de QR code; este abre o site do NotTV" shape-rendering="crispEdges"><path d="M1 1h7v1h-7zM10 1h5v1h-5zM19 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h3v1h-3zM14 2h4v1h-4zM19 2h1v1h-1zM25 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM21 3h3v1h-3zM25 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h5v1h-5zM19 4h1v1h-1zM21 4h3v1h-3zM25 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h3v1h-3zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h3v1h-3zM25 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h2v1h-2zM12 6h3v1h-3zM16 6h2v1h-2zM19 6h1v1h-1zM25 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h7v1h-7zM9 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM1 9h1v1h-1zM3 9h5v1h-5zM13 9h3v1h-3zM19 9h5v1h-5zM1 10h3v1h-3zM5 10h1v1h-1zM8 10h2v1h-2zM11 10h3v1h-3zM15 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h2v1h-2zM14 11h1v1h-1zM16 11h3v1h-3zM21 11h2v1h-2zM24 11h2v1h-2zM5 12h2v1h-2zM10 12h2v1h-2zM18 12h1v1h-1zM20 12h2v1h-2zM25 12h1v1h-1zM1 13h1v1h-1zM3 13h3v1h-3zM7 13h1v1h-1zM16 13h1v1h-1zM18 13h2v1h-2zM21 13h1v1h-1zM23 13h3v1h-3zM1 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h2v1h-2zM17 14h2v1h-2zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h6v1h-6zM14 15h3v1h-3zM18 15h5v1h-5zM24 15h2v1h-2zM1 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM9 16h3v1h-3zM13 16h2v1h-2zM17 16h1v1h-1zM19 16h3v1h-3zM25 16h1v1h-1zM1 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h5v1h-5zM23 17h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM16 18h2v1h-2zM21 18h2v1h-2zM1 19h7v1h-7zM11 19h3v1h-3zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h3v1h-3zM1 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM15 20h3v1h-3zM21 20h2v1h-2zM25 20h1v1h-1zM1 21h1v1h-1zM3 21h3v1h-3zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h2v1h-2zM16 21h6v1h-6zM23 21h3v1h-3zM1 22h1v1h-1zM3 22h3v1h-3zM7 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h7v1h-7zM21 22h5v1h-5zM1 23h1v1h-1zM3 23h3v1h-3zM7 23h1v1h-1zM9 23h3v1h-3zM14 23h2v1h-2zM18 23h1v1h-1zM22 23h2v1h-2zM25 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM13 24h2v1h-2zM17 24h6v1h-6zM25 24h1v1h-1zM1 25h7v1h-7zM9 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM19 25h7v1h-7z"/></svg></div>
-</div></section>
 
 <!-- ⚠️ "Não inclui canais nem filmes" fica AO LADO do preço (11/09): é honestidade com quem vai assinar, e o que o
      avaliador da loja procura. O formato Xtream está no passo 2 e nas dúvidas (27/09). Não tirar nenhum dos dois. -->
-<section id="planos" class="amarelo"><div class="miolo">
-  <h2 class="grande">Um preço para todas as telas</h2>
-  <p>7 dias grátis para experimentar. A assinatura é do aplicativo e não inclui canais nem filmes.</p>
+<section id="planos"><div class="miolo">
+  <h2 class="frase ver"><span class="p"><span>Um</span></span> <span class="p"><span>preço</span></span> <span class="p"><span>para</span></span> <span class="p"><span>todas</span></span> <span class="p"><span>as</span></span> <span class="p"><span>telas</span></span></h2>
+  <p class="ver">7 dias grátis para experimentar. A assinatura é do aplicativo e não inclui canais nem filmes.</p>
   <div class="planos">
-    <div><h3>Mensal</h3><p class="preco">R$&nbsp;29,90 <small>por mês</small></p><p>Cancele quando quiser.</p></div>
-    <div><h3>Anual</h3><p class="preco">R$&nbsp;300 <small>por ano</small></p><p>Dá R$&nbsp;25 por mês. Você economiza R$&nbsp;58,80 no ano.</p></div>
+    <div class="ver"><h3>Mensal</h3><p class="preco">R$&nbsp;29,90 <small>por mês</small></p><p>Cancele quando quiser.</p></div>
+    <div class="ver"><h3>Anual</h3><p class="preco">R$&nbsp;300 <small>por ano</small></p><p>Dá R$&nbsp;25 por mês. Você economiza R$&nbsp;58,80 no ano.</p></div>
   </div>
-  <p>Samsung, Apple TV, iPhone e iPad. Estamos preparando a chegada às lojas.</p>
+  <p class="ver">Samsung, Apple TV, iPhone e iPad. Estamos preparando a chegada às lojas.</p>
+</div></section>
+
+<section id="como"><div class="miolo">
+  <h2 class="frase ver"><span class="p"><span>Três</span></span> <span class="p"><span>passos</span></span> <span class="p"><span>até</span></span> <span class="p"><span>o</span></span> <span class="p"><span>filme</span></span></h2>
+  <div class="comeco">
+    <ol>
+      <li class="ver"><h3>Crie sua conta</h3><p>No celular ou na TV. Uma conta serve para a casa toda.</p></li>
+      <li class="ver"><h3>Conecte a sua lista</h3><p>Cole o link com usuário e senha que o seu provedor enviou. O formato é o Xtream.</p></li>
+      <li class="ver"><h3>Aperte o play</h3><p>O filme começa na TV, no iPhone ou no iPad.</p></li>
+    </ol>
+    <div class="camera ver"><div class="mira"><i></i><i></i><i></i><i></i><svg viewBox="0 0 27 27" role="img" aria-label="Exemplo de QR code; este abre o site do NotTV" shape-rendering="crispEdges"><path d="M1 1h7v1h-7zM10 1h5v1h-5zM19 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h3v1h-3zM14 2h4v1h-4zM19 2h1v1h-1zM25 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM21 3h3v1h-3zM25 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h5v1h-5zM19 4h1v1h-1zM21 4h3v1h-3zM25 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h3v1h-3zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h3v1h-3zM25 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h2v1h-2zM12 6h3v1h-3zM16 6h2v1h-2zM19 6h1v1h-1zM25 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h7v1h-7zM9 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM1 9h1v1h-1zM3 9h5v1h-5zM13 9h3v1h-3zM19 9h5v1h-5zM1 10h3v1h-3zM5 10h1v1h-1zM8 10h2v1h-2zM11 10h3v1h-3zM15 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h2v1h-2zM14 11h1v1h-1zM16 11h3v1h-3zM21 11h2v1h-2zM24 11h2v1h-2zM5 12h2v1h-2zM10 12h2v1h-2zM18 12h1v1h-1zM20 12h2v1h-2zM25 12h1v1h-1zM1 13h1v1h-1zM3 13h3v1h-3zM7 13h1v1h-1zM16 13h1v1h-1zM18 13h2v1h-2zM21 13h1v1h-1zM23 13h3v1h-3zM1 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h2v1h-2zM17 14h2v1h-2zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h6v1h-6zM14 15h3v1h-3zM18 15h5v1h-5zM24 15h2v1h-2zM1 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM9 16h3v1h-3zM13 16h2v1h-2zM17 16h1v1h-1zM19 16h3v1h-3zM25 16h1v1h-1zM1 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h5v1h-5zM23 17h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM16 18h2v1h-2zM21 18h2v1h-2zM1 19h7v1h-7zM11 19h3v1h-3zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h3v1h-3zM1 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM15 20h3v1h-3zM21 20h2v1h-2zM25 20h1v1h-1zM1 21h1v1h-1zM3 21h3v1h-3zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h2v1h-2zM16 21h6v1h-6zM23 21h3v1h-3zM1 22h1v1h-1zM3 22h3v1h-3zM7 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h7v1h-7zM21 22h5v1h-5zM1 23h1v1h-1zM3 23h3v1h-3zM7 23h1v1h-1zM9 23h3v1h-3zM14 23h2v1h-2zM18 23h1v1h-1zM22 23h2v1h-2zM25 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM13 24h2v1h-2zM17 24h6v1h-6zM25 24h1v1h-1zM1 25h7v1h-7zM9 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM19 25h7v1h-7z"/></svg></div>
+      <h3>Entre na TV com a câmera do celular</h3><p>Sem digitar e-mail e senha com o controle remoto.</p></div>
+  </div>
 </div></section>
 
 <section id="duvidas"><div class="miolo">
-  <h2>Dúvidas</h2>
+  <h2 class="frase ver"><span class="p"><span>Dúvidas</span></span></h2>
   <dl>
     <div><dt>O NotTV vem com canais ou filmes?</dt><dd>Não. O NotTV não vende, não hospeda e não fornece conteúdo. Ele toca a lista que você já contratou com o seu provedor.</dd></div>
     <div><dt>Que lista funciona?</dt><dd>Listas de IPTV no formato Xtream: o link com usuário e senha que o provedor envia. Lista M3U sem usuário e senha ainda não funciona.</dd></div>
@@ -283,10 +294,7 @@
   <p>Os filmes e canais mostrados são exemplos inventados e desenhados pelo NotTV.</p>
 </div></footer>
 
-<script>
-  // O menu do celular fecha ao escolher um item.
-  document.querySelector('.menu nav').addEventListener('click', function () { document.querySelector('.menu').open = false; });
-</script>
+<script src="movimento.js" onerror="document.documentElement.className=''"></script>
 <!-- Dados estruturados: dizem ao Google, sem ambiguidade, qual é o nome da marca
      e que este domínio é o site oficial dela. É o mecanismo feito exatamente
      para a pergunta "quem é maxiptvoficial?". -->
