@@ -3,51 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NotTV — e-mail confirmado</title>
+<title>NotTV: e-mail confirmado</title>
 <!-- Página de chegada do link "Confirmar meu e-mail" (Supabase → Site URL).
      Fora do Google de propósito: só faz sentido para quem acabou de clicar no link. -->
 <meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#FFC531">
+<link rel="icon" href="/icone-48.png" sizes="48x48" type="image/png">
+<link rel="preload" href="/fontes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --bg:#070A0F; --panel:#0F141C; --border:#222A36; --text:#F6F8FC; --dim:#93A0B4; --mute:#5A6474; --accent:#FFB020; --live:#34D399; --erro:#EF4A5B; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
-         background:var(--bg); color:var(--text);
-         font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
-  .cartao { width:100%; max-width:460px; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:36px 32px; text-align:center; }
-  .marca { font-size:20px; font-weight:800; letter-spacing:1.5px; margin-bottom:28px; }
-  .marca .ponto { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--live); margin-right:8px; }
-  .marca b { color:var(--accent); font-weight:800; }
-  .selo { width:64px; height:64px; border-radius:50%; margin:0 auto 20px; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:700; }
-  .ok .selo { background:rgba(52,211,153,.14); color:var(--live); }
-  .falhou .selo { background:rgba(239,74,91,.14); color:var(--erro); }
-  h1 { font-size:24px; line-height:1.25; margin:0 0 12px; text-wrap:balance; }
-  p { font-size:16px; line-height:1.6; color:var(--dim); margin:0 0 10px; }
-  p strong { color:var(--text); }
-  .nota { font-size:14px; color:var(--mute); border-top:1px solid var(--border); margin-top:22px; padding-top:18px; }
-  [hidden] { display:none !important; }
+  @font-face { font-family: 'Familjen Grotesk'; src: url('/fontes/familjen-grotesk.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #FFC531; }
+  html:has(.falhou) { background: #070A0F; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: 24px; text-align: center;
+         font: 19px/1.5 'Familjen Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  body.ok { background: radial-gradient(circle at 50% 38%, #FFF0C2, #FFC531 60%); color: #1A1300; --e: #1A1300; --d: #1A1300; }
+  body.falhou { background: #070A0F; color: #F6F8FC; --e: #fff; --d: #FFC531; }
+  .marca { display: flex; align-items: center; gap: 10px; font: 800 22px ui-rounded, 'SF Pro Rounded', -apple-system, sans-serif; letter-spacing: 1px; text-decoration: none; color: inherit; }
+  .marca svg { width: 33px; height: 26px; }
+  .marca .e { fill: var(--e); } .marca .d { fill: var(--d); }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 480px; padding: 32px 0 56px; }
+  .selo { position: relative; width: 148px; margin-bottom: 34px; }
+  .selo svg { display: block; width: 148px; height: 117px; overflow: visible; }
+  .ok .selo rect { fill: #1A1300; }
+  .falhou .selo .e rect { fill: #8A8A8A; } .falhou .selo .d rect { fill: #6C6C6C; }
+  .falhou .selo .d { transform: translate(70px, -30px); }
+  .certo { position: absolute; right: -22px; bottom: -22px; width: 64px; height: 64px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(26,19,0,.25); }
+  h1 { font-size: clamp(38px, 10vw, 68px); line-height: 1.04; letter-spacing: -.03em; margin-bottom: 14px; text-wrap: balance; }
+  p { margin-bottom: 8px; text-wrap: pretty; }
+  .nota { font-size: 16px; opacity: .72; margin-top: 14px; }
+  [hidden] { display: none !important; }
+
+  /* As duas metades do logo se encaixam e o "certo" aparece. Com "reduzir movimento", tudo já nasce no lugar. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ok .selo .e { animation: esquerda .7s .15s cubic-bezier(.2,.8,.2,1) both; }
+    .ok .selo .d { animation: direita .7s .15s cubic-bezier(.2,.8,.2,1) both; }
+    .ok .certo { animation: pula .45s .75s cubic-bezier(.2,1.5,.4,1) both; }
+    .ok .certo path { stroke-dasharray: 26; animation: risca .35s .95s ease-out both; }
+    .falhou .selo .d { animation: solta .7s .2s cubic-bezier(.2,.8,.2,1) both; }
+    main h1, main p { animation: sobe .5s .35s cubic-bezier(.2,.8,.2,1) both; }
+  }
+  @keyframes esquerda { from { opacity: 0; transform: translate(-130px, 56px); } }
+  @keyframes direita { from { opacity: 0; transform: translate(130px, -56px); } }
+  @keyframes pula { from { opacity: 0; transform: scale(.3); } }
+  @keyframes risca { from { stroke-dashoffset: 26; } }
+  @keyframes solta { from { transform: translate(0, 0); } }
+  @keyframes sobe { from { transform: translateY(14px); } } /* sem opacidade: o texto se lê mesmo se a animação não rodar */
 </style>
 </head>
-<body>
-<main class="cartao">
-  <div class="marca"><span class="ponto"></span>NOT<b>TV</b></div>
+<body class="ok">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="corteE"><path d="M0 0H693L255 1024H0z"/></clipPath><clipPath id="corteD"><path d="M769 0H1024V1024H331z"/></clipPath></defs></svg>
+
+<a class="marca" href="/"><svg class="" viewBox="172 244 680 536" aria-hidden="true"><g class="e"><rect x="172" y="300" width="680" height="480" rx="104" clip-path="url(#corteE)"/></g><g class="d"><rect x="172" y="244" width="680" height="480" rx="104" clip-path="url(#corteD)"/></g></svg>NOTTV</a>
+
+<main>
+  <div class="selo"><svg class="" viewBox="172 244 680 536" aria-hidden="true"><g class="e"><rect x="172" y="300" width="680" height="480" rx="104" clip-path="url(#corteE)"/></g><g class="d"><rect x="172" y="244" width="680" height="480" rx="104" clip-path="url(#corteD)"/></g></svg><div class="certo" id="certo"><svg style="width:34px;height:34px" viewBox="0 0 24 24" fill="none" stroke="#1A1300" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
 
   <!-- Estado normal: o link funcionou. -->
-  <section id="ok" class="ok">
-    <div class="selo">&#10003;</div>
+  <section id="ok">
     <h1>E-mail confirmado</h1>
-    <p>Sua conta do NotTV est&#225; pronta.</p>
+    <p>Sua conta do NotTV está pronta.</p>
     <p><strong>Volte ao app</strong> e entre com o seu e-mail e a sua senha.</p>
-    <p class="nota">Pode fechar esta p&#225;gina.</p>
+    <p class="nota">Pode fechar esta página.</p>
   </section>
 
-  <!-- O link n&#227;o valeu: expirou ou j&#225; tinha sido usado. -->
-  <section id="falhou" class="falhou" hidden>
-    <div class="selo">!</div>
-    <h1>Este link n&#227;o vale mais</h1>
-    <p>Ele expirou ou j&#225; foi usado.</p>
-    <p><strong>Tente entrar no app</strong> com o seu e-mail e a sua senha &#8212; se voc&#234; j&#225; tinha confirmado antes, a conta est&#225; pronta.</p>
-    <p class="nota">Se o app pedir a confirma&#231;&#227;o de novo, fa&#231;a o cadastro outra vez para receber um link novo.</p>
+  <!-- O link não valeu: expirou ou já tinha sido usado. -->
+  <section id="falhou" hidden>
+    <h1>Este link não vale mais</h1>
+    <p>Ele expirou ou já foi usado.</p>
+    <p><strong>Tente entrar no app</strong> com o seu e-mail e a sua senha. Se você já tinha confirmado, a conta está pronta.</p>
+    <p class="nota">Se o app pedir a confirmação de novo, faça o cadastro outra vez para receber um link novo.</p>
   </section>
 </main>
 <script>
@@ -60,7 +85,10 @@
     if (/[#&?]error(_code|_description)?=/.test(onde)) {
       document.getElementById('ok').hidden = true;
       document.getElementById('falhou').hidden = false;
-      document.title = 'NotTV — link expirado';
+      document.title = 'NotTV: link expirado';
+      document.body.className = 'falhou';
+      document.getElementById('certo').hidden = true;
+      document.querySelector('meta[name=theme-color]').content = '#070A0F';
     }
   })();
 </script>
