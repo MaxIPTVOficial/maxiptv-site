@@ -52,7 +52,7 @@
       r.TV2 = [g, a2 + 4, tw, tw * 9 / 16]; r.PH = [W - g - pw, Math.min(fim - ph, a2 + tw * 9 / 16 * .62 + 10), pw, ph]; r.b = 6; r.raioP = pw * .15;
       var lh = cl((fim - fimTexto[2]) * .17, 50, 84), lg = 8, av = fim - fimTexto[2] - 3 * lh - 2 * lg - 18, pv = Math.min(L * 9 / 16, av);
       r.CV = [g, fimTexto[2] + 4, L, pv]; r.LN = [g, r.CV[1] + pv + 18, L, lh, lh + lg]; r.li = [12, Math.min(84, lh * 1.2), cl(lh * .27, 16, 24), cl(lh * .2, 13, 18)];
-      r.TV = 6; r.rt = 12; r.letra = 14;
+      r.TV = 6; r.rt = 12; r.letra = Math.min(15 * u, (Math.min(r.PH[0], r.TV2[0] + r.TV2[2]) - r.TV2[0] - 16) / 10); // cabe no pedaço da TV que o iPhone não cobre
     } else {
       g = parseFloat(getComputedStyle(document.querySelector('#planos .miolo')).paddingLeft); var util = W - 2 * g, k = Math.min(util / 1260, H / 930, 1.6), oy = Math.max((H - 900 * k) / 2, 104 - 118 * k), s = Math.max(16, 21 * k);
       // e: medido da esquerda | d: medido da direita (o desenho tem 1440 de largura com margem de 90)
